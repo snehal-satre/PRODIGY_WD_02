@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrono - Professional Stopwatch Application</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        <div class="floating-shape shape-5"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-stopwatch"></i>
+                <h1>Chrono</h1>
+            </div>
+            <p class="tagline">Professional Precision Timing</p>
+        </header>
+
+        <!-- Main Application -->
+        <main class="main-content">
+            <!-- Stopwatch Display Section -->
+            <section class="stopwatch-section">
+                <!-- Stopwatch Display -->
+                <div class="stopwatch-display">
+                    <div class="time-container">
+                        <div class="time-unit">
+                            <span id="hours" class="time-digit">00</span>
+                            <span class="time-label">Hours</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <span id="minutes" class="time-digit">00</span>
+                            <span class="time-label">Minutes</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <span id="seconds" class="time-digit">00</span>
+                            <span class="time-label">Seconds</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <span id="milliseconds" class="time-digit">00</span>
+                            <span class="time-label">Milli</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary" aria-label="Start stopwatch">
+                        <i class="fas fa-play"></i>
+                        <span>Start</span>
+                    </button>
+                    
+                    <button id="pauseBtn" class="btn btn-secondary" disabled aria-label="Pause stopwatch">
+                        <i class="fas fa-pause"></i>
+                        <span>Pause</span>
+                    </button>
+                    
+                    <button id="resetBtn" class="btn btn-danger" disabled aria-label="Reset stopwatch">
+                        <i class="fas fa-redo"></i>
+                        <span>Reset</span>
+                    </button>
+                    
+                    <button id="lapBtn" class="btn btn-info" disabled aria-label="Record lap time">
+                        <i class="fas fa-flag"></i>
+                        <span>Lap</span>
+                    </button>
+                </div>
+
+                <!-- Status Indicator -->
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Ready</span>
+                </div>
+            </section>
+
+            <!-- Lap Times Section -->
+            <section class="lap-section">
+                <div class="lap-header">
+                    <h2 class="lap-title">
+                        <i class="fas fa-list-ol"></i>
+                        Lap Times
+                    </h2>
+                    <div class="lap-stats">
+                        <span id="lapCount">0 laps</span>
+                        <button id="clearLapsBtn" class="btn btn-small" disabled aria-label="Clear all lap times">
+                            <i class="fas fa-trash"></i>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lap-container">
+                    <div id="lapList" class="lap-list">
+                        <!-- Lap times will be dynamically added here -->
+                        <div class="empty-state">
+                            <i class="fas fa-hourglass-start"></i>
+                            <p>No lap times recorded yet</p>
+                            <p>Start the stopwatch and press "Lap" to record times</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Fastest Lap</h3>
+                            <p id="fastestLap">--:--:--:--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Average Lap</h3>
+                            <p id="averageLap">--:--:--:--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Time</h3>
+                            <p id="totalTime">00:00:00:00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Chrono Stopwatch | Web Development Internship Task-02</p>
+            <div class="footer-links">
+                <span>Built with <i class="fas fa-heart"></i> using HTML, CSS & JavaScript</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
